@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#090812">
+  <meta name="description" content="STACKA — a sleek workspace of practical, browser-based tools.">
+  <title>STACKA — Your creative workspace</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="ambient ambient-one"></div><div class="ambient ambient-two"></div>
+  <div class="layout">
+    <aside class="sidebar" id="sidebar">
+      <a class="brand" href="#" aria-label="STACKA home"><span class="brand-mark">S<span>✦</span></span><span class="brand-name">STACKA<small>TOOLS FOR WHAT'S NEXT</small></span></a>
+      <div class="side-label">WORKSPACE</div>
+      <nav class="nav">
+        <button class="nav-item active" data-page="home"><span>⌂</span> Overview</button>
+        <button class="nav-item" data-page="tools"><span>▦</span> All tools <i>8</i></button>
+        <button class="nav-item" data-page="saved"><span>♡</span> Favorites</button>
+      </nav>
+      <div class="side-label">CATEGORIES</div>
+      <nav class="nav">
+        <button class="nav-item" data-filter="writing"><span>✎</span> Writing</button>
+        <button class="nav-item" data-filter="developer"><span>⌘</span> Developer</button>
+        <button class="nav-item" data-filter="productivity"><span>◈</span> Productivity</button>
+        <button class="nav-item" data-filter="utility"><span>⚡</span> Utilities</button>
+      </nav>
+      <div class="sidebar-foot"><div class="note-card"><div>✦</div><b>Make something useful.</b><p>A focused collection of free tools that run right in your browser.</p></div><div class="profile"><div class="avatar">S</div><div><b>STACKA workspace</b><small>Browser edition</small></div></div></div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <button class="mobile-menu" id="menuBtn" aria-label="Open navigation">☰</button>
+        <div class="crumb">Workspace <span>/</span> <b id="crumb">Overview</b></div>
+        <div class="top-right"><span class="live-dot"></span><span class="live-label">RUNNING LOCALLY</span><button class="icon-btn" id="glowBtn" title="Toggle glow">◐</button><div class="avatar small">S</div></div>
+      </header>
+
+      <section class="page active" id="home">
+        <div class="hero">
+          <div class="hero-copy"><div class="eyebrow"><span>✦</span> YOUR EVERYDAY TOOLKIT</div><h1>Good ideas.<br><em>Better tools.</em></h1><p>One clean workspace for writing, building and getting things done. Pick a tool and make your next move.</p><button class="primary" id="heroExplore">Explore tools <b>↗</b></button></div>
+          <div class="hero-visual" aria-hidden="true"><div class="ring ring1"></div><div class="ring ring2"></div><div class="orb"><span>✦</span><small>STACKA</small></div><div class="float f1">✎ &nbsp; CREATE</div><div class="float f2">⌘ &nbsp; BUILD</div><div class="float f3">◈ &nbsp; ORGANIZE</div></div>
+          <div class="hero-lines"></div>
+        </div>
+        <div class="section-title"><div><div class="eyebrow">QUICK ACCESS</div><h2>Start with a tool</h2></div><button class="link-btn" data-page="tools">See all tools <span>→</span></button></div>
+        <div class="cards" id="featuredCards"></div>
+        <div class="bottom-panels"><div class="tip"><span class="tip-icon">✧</span><div><b>Simple tools. Zero clutter.</b><p>STACKA runs these utilities on your device. Your text stays in your browser.</p></div></div><div class="quote"><span>“</span><p>Great things are done by a series of small things brought together.</p><small>— VINCENT VAN GOGH</small></div></div>
+        <footer>© 2026 STACKA <span>MADE FOR CURIOUS MINDS</span></footer>
+      </section>
+
+      <section class="page" id="tools">
+        <div class="page-head"><div class="eyebrow">THE TOOLKIT</div><h1>Explore tools</h1><p>Useful little utilities, ready when you are.</p></div>
+        <div class="toolbar"><label class="search"><span>⌕</span><input id="searchInput" type="search" placeholder="Search tools..." autocomplete="off"></label><div class="filter-pills" id="filterPills"><button class="pill selected" data-filter="all">All</button><button class="pill" data-filter="writing">Writing</button><button class="pill" data-filter="developer">Developer</button><button class="pill" data-filter="productivity">Productivity</button><button class="pill" data-filter="utility">Utilities</button></div></div>
+        <div class="cards" id="allCards"></div>
+      </section>
+
+      <section class="page" id="saved">
+        <div class="page-head"><div class="eyebrow">YOUR SHORTLIST</div><h1>Favorites</h1><p>Your bookmarked tools appear here.</p></div>
+        <div class="cards" id="savedCards"></div>
+      </section>
+      <footer class="inner-footer">© 2026 STACKA <span>ALL TOOLS RUN IN YOUR BROWSER</span></footer>
+    </main>
+  </div>
+
+  <div class="modal-backdrop" id="modal" aria-hidden="true">
+    <section class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <div class="modal-top"><div><div class="eyebrow" id="modalCategory">TOOL</div><h2 id="modalTitle">Tool name</h2></div><button class="close" id="closeModal" aria-label="Close">×</button></div>
+      <div id="toolBody"></div>
+      <div class="modal-bottom"><span id="toolHint">Runs locally in your browser</span><button class="secondary" id="clearTool">Clear</button></div>
+    </section>
+  </div>
+  <div class="toast" id="toast" role="status"></div>
+  <script src="app.js"></script>
+</body>
+</html>
